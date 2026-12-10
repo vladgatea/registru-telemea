@@ -1245,7 +1245,7 @@ const PRODUSE_BURDUF = [
   '—','DLF 350G - 1500','PDA 300G - 2000','BB FRA - 600','MARUNȚITA - 86',
   'BB 4X60DLF - 2000','BB PDA 2KG - 300','DLF 250G - 2000','BB DLF 2KG - 300',
   'BB Oaie 300G - 600','Bulgaraș','Pecorino',
-  'BB PDA 1KG - 240','BB DLF 1KG - 240'
+  'BB PDA 1KG - 240','BB DLF 1KG - 240','BB 3X60DLF - 2000'
 ];
 
 // Date din sheet-ul Procesare — se încarcă din Google Sheets la pornire
@@ -1287,6 +1287,8 @@ let PROCESARE_REF = {
   'Smântână 32% 5kg':  {lot:300, buc:60, lv:3000, lc:0,    lo:0,   ld:0,    um:'KG', degresare:true, pct:32, ldResult:2700},
   'Smântână 32% 200g': {lot:300, buc:1500,lv:3000,lc:0,    lo:0,   ld:0,    um:'BUC',degresare:true, pct:32, ldResult:2700},
   'Smântână 32% 400g': {lot:300, buc:750,lv:3000, lc:0,    lo:0,   ld:0,    um:'BUC',degresare:true, pct:32, ldResult:2700},
+  'Smântână 30% 500g': {lot:320, buc:640,lv:3000, lc:0,    lo:0,   ld:0,    um:'BUC',degresare:true, pct:30, ldResult:2680},
+  'Smântână 30% 3kg':  {lot:320, buc:106,lv:3000, lc:0,    lo:0,   ld:0,    um:'KG', degresare:true, pct:30, ldResult:2680},
   'Smântână 50% 15kg': {lot:200, buc:13, lv:3000, lc:0,    lo:0,   ld:0,    um:'KG', degresare:true, pct:50, ldResult:2800},
 };
 
@@ -1298,6 +1300,7 @@ let AMBALARE_REF = {
   'BB FRA':             { timp: 2.75, lotOptim: 600,  um: 'KG'  },
   'MARUNȚITA - 86':     { timp: 1.25, lotOptim: 602,  um: 'KG'  },
   'BB 4X60DLF':         { timp: 4.0,  lotOptim: 2000, um: 'BUC' },
+  'BB 3X60DLF':         { timp: 4.0,  lotOptim: 2000, um: 'BUC' },
   'BB PDA 2KG':         { timp: 2.0,  lotOptim: 300,  um: 'KG'  },
   'DLF 250G':           { timp: 4.0,  lotOptim: 2000, um: 'BUC' },
   'BB DLF 2KG':         { timp: 2.0,  lotOptim: 300,  um: 'KG'  },
@@ -1334,6 +1337,8 @@ let AMBALARE_REF = {
   'Smântână 32% 5kg':   { timp: 1.0,  lotOptim: 300,  um: 'KG'  },
   'Smântână 32% 200g':  { timp: 1.0,  lotOptim: 1500, um: 'BUC' },
   'Smântână 32% 400g':  { timp: 1.0,  lotOptim: 750,  um: 'BUC' },
+  'Smântână 30% 500g':  { timp: 1.0,  lotOptim: 640,  um: 'BUC' },
+  'Smântână 30% 3kg':   { timp: 1.0,  lotOptim: 320,  um: 'KG'  },
   'Smântână 50% 15kg':  { timp: 1.0,  lotOptim: 200,  um: 'KG'  },
 };
 
@@ -1346,7 +1351,7 @@ const FORMATE_AMBALARE = {
   'BV':      ['—', 'BV 400G', 'BV 5KG'],
   'CAS V+O': ['—', 'CAS V+O 300G', 'CAS V+O 800G'],
   'CAS V':   ['—', 'CAS V 300G', 'CAS V 800G'],
-  'SMÂNTÂNĂ':['—', 'Smântână 32% 5kg', 'Smântână 32% 200g', 'Smântână 32% 400g', 'Smântână 50% 15kg'],
+  'SMÂNTÂNĂ':['—', 'Smântână 32% 5kg', 'Smântână 32% 200g', 'Smântână 32% 400g', 'Smântână 30% 500g', 'Smântână 30% 3kg', 'Smântână 50% 15kg'],
 };
 
 // Returnează materia primă din care provine un produs de procesare
@@ -2099,6 +2104,7 @@ const BURDUF_RETETE = {
 const BURDUF_PROD = {
   'DLF 350G - 1500':   { kg: 525, ret: 'DLF' },  // 1500 buc x 0,35 kg
   'BB 4X60DLF - 2000': { kg: 480, ret: 'DLF' },  // 2000 buc x 4x60 g
+  'BB 3X60DLF - 2000': { kg: 360, ret: 'DLF' },  // 2000 buc x 3x60 g
   'DLF 250G - 2000':   { kg: 500, ret: 'DLF' },  // 2000 buc x 0,25 kg
   'BB DLF 2KG - 300':  { kg: 300, ret: 'DLF' },
   'BB DLF 1KG - 240':  { kg: 240, ret: 'DLF' },
